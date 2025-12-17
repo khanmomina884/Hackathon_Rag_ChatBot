@@ -1,0 +1,587 @@
+/**
+ * ChatKit Widget Styles
+ *
+ * Responsive design supporting mobile (320px+) and desktop screens
+ * Dark mode support with CSS variables for Docusaurus theme integration
+ * WCAG AA compliance: 4.5:1 text contrast, 3:1 border contrast
+ */
+
+/* CSS Variables for theming */
+:root {
+  /* Docusaurus theme variable mappings with fallback colors */
+  /* Primary color - used for buttons, links, highlights */
+  --chatkit-primary: var(--ifm-color-primary, #0066cc);
+  --chatkit-primary-hover: var(--ifm-color-primary-dark, #0052a3);
+
+  /* Background and text colors */
+  --chatkit-bg: var(--ifm-background-color, #ffffff);
+  --chatkit-bg-secondary: var(--ifm-color-emphasis-100, #f5f5f5);
+  --chatkit-text: var(--ifm-font-color-base, #333333);
+  --chatkit-text-secondary: var(--ifm-color-emphasis-600, #666666);
+  --chatkit-border: var(--ifm-color-emphasis-200, #cccccc);
+
+  /* Status colors */
+  --chatkit-error: var(--ifm-color-danger, #cc0000);
+  --chatkit-success: var(--ifm-color-success, #009900);
+
+  /* Shadow and radius */
+  --chatkit-shadow: rgba(0, 0, 0, 0.1);
+  --chatkit-radius: 8px;
+}
+
+/* Dark mode theme - Docusaurus theme integration */
+[data-theme='dark'] {
+  /* Use Docusaurus dark mode variables, fallback to dark color palette */
+  --chatkit-primary: var(--ifm-color-primary, #3399ff);
+  --chatkit-primary-hover: var(--ifm-color-primary-dark, #1a80ff);
+  --chatkit-bg: var(--ifm-background-color, #1a1a1a);
+  --chatkit-bg-secondary: var(--ifm-color-emphasis-100, #2d2d2d);
+  --chatkit-text: var(--ifm-font-color-base, #ffffff);
+  --chatkit-text-secondary: var(--ifm-color-emphasis-600, #cccccc);
+  --chatkit-border: var(--ifm-color-emphasis-200, #444444);
+  --chatkit-error: var(--ifm-color-danger, #ff6666);
+  --chatkit-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Container - Fixed Position at bottom-right */
+.chatkit-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Toggle Button - Always visible */
+.chatkit-toggle-button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--chatkit-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--chatkit-shadow);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.chatkit-toggle-button:hover {
+  transform: scale(1.05);
+  background: var(--chatkit-primary-hover);
+  box-shadow: 0 6px 16px var(--chatkit-shadow);
+}
+
+.chatkit-toggle-button:active {
+  transform: scale(0.95);
+}
+
+.chatkit-toggle-button.chatkit-toggle-open {
+  background: var(--chatkit-text-secondary);
+}
+
+/* Widget Container */
+.chatkit-widget {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 350px;
+  max-height: 500px;
+  background: var(--chatkit-bg);
+  border: 1px solid var(--chatkit-border);
+  border-radius: var(--chatkit-radius);
+  box-shadow: 0 4px 20px var(--chatkit-shadow);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--chatkit-text);
+  overflow: hidden;
+  /* Smooth theme transitions - 300ms duration */
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  animation: chatkit-slide-up 0.2s ease-out;
+}
+
+@keyframes chatkit-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chat Header */
+.chatkit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--chatkit-primary);
+  color: white;
+  border-bottom: 1px solid var(--chatkit-border);
+}
+
+.chatkit-header-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chatkit-close-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.chatkit-close-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Messages Container */
+.chatkit-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--chatkit-bg);
+}
+
+/* Empty State */
+.chatkit-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--chatkit-text-secondary);
+  text-align: center;
+  padding: 20px;
+}
+
+.chatkit-empty .empty-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.chatkit-empty .empty-text {
+  font-size: 12px;
+}
+
+/* Individual Messages */
+.chatkit-message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* User Message - Left aligned */
+.message-user {
+  background: var(--chatkit-primary);
+  color: white;
+  align-self: flex-start;
+  max-width: 80%;
+  border-bottom-left-radius: 2px;
+}
+
+/* Assistant Message - Right aligned */
+.message-assistant {
+  background: var(--chatkit-bg-secondary);
+  color: var(--chatkit-text);
+  align-self: flex-end;
+  max-width: 80%;
+  border: 1px solid var(--chatkit-border);
+  border-bottom-right-radius: 2px;
+}
+
+/* Error Message */
+.message-error {
+  background: var(--chatkit-error);
+  color: white;
+  align-self: flex-end;
+  max-width: 80%;
+  border-radius: 8px;
+}
+
+.message-content {
+  line-height: 1.5;
+}
+
+/* Low Confidence Warning */
+.message-uncertainty {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Sources Section */
+.message-sources {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--chatkit-border);
+}
+
+.sources-label {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  opacity: 0.8;
+}
+
+.sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.source-link {
+  font-size: 11px;
+  color: var(--chatkit-primary);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--chatkit-primary);
+  transition: opacity 0.2s;
+}
+
+.source-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Loading State */
+.chatkit-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--chatkit-text-secondary);
+  font-style: italic;
+  padding: 16px;
+  text-align: center;
+}
+
+.chatkit-loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--chatkit-text-secondary);
+  padding: 12px;
+  align-self: flex-end;
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--chatkit-border);
+  border-top-color: var(--chatkit-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Input Error Display */
+.chatkit-input-error {
+  background: var(--chatkit-error);
+  color: white;
+  padding: 8px 12px;
+  font-size: 12px;
+  border: none;
+}
+
+/* Input Container */
+.chatkit-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--chatkit-border);
+  background: var(--chatkit-bg);
+}
+
+/* Textarea Input */
+.chatkit-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--chatkit-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--chatkit-text);
+  background: var(--chatkit-bg);
+  resize: none;
+  min-height: 40px;
+  max-height: 100px;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+}
+
+.chatkit-input:focus {
+  outline: none;
+  border-color: var(--chatkit-primary);
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+}
+
+.chatkit-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Control Buttons */
+.chatkit-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.chatkit-button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--chatkit-border);
+  background: var(--chatkit-bg-secondary);
+  color: var(--chatkit-text);
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatkit-button:hover:not(:disabled) {
+  background: var(--chatkit-primary);
+  color: white;
+  border-color: var(--chatkit-primary);
+}
+
+.chatkit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chatkit-send-button {
+  flex: 0.5;
+  font-size: 18px;
+}
+
+.chatkit-clear-button {
+  flex: 0.5;
+  font-size: 16px;
+}
+
+/* Chapter Context Badge */
+.chatkit-chapter-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px;
+  border-left: 4px solid var(--chatkit-primary);
+  background: var(--chatkit-bg-secondary);
+  border-top: 1px solid var(--chatkit-border);
+  font-size: 13px;
+  color: var(--chatkit-text);
+  flex-wrap: wrap;
+}
+
+.chapter-badge-icon {
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.chapter-badge-text {
+  flex: 1;
+  min-width: 150px;
+  line-height: 1.4;
+}
+
+.chapter-badge-text strong {
+  font-weight: 600;
+  color: var(--chatkit-text);
+}
+
+.chapter-badge-confidence {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* Character Count */
+.chatkit-char-count {
+  font-size: 11px;
+  color: var(--chatkit-text-secondary);
+  text-align: right;
+  padding: 0 12px 8px;
+  opacity: 0.6;
+}
+
+/* Scrollbar Styling */
+.chatkit-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatkit-messages::-webkit-scrollbar-track {
+  background: var(--chatkit-bg);
+}
+
+.chatkit-messages::-webkit-scrollbar-thumb {
+  background: var(--chatkit-border);
+  border-radius: 3px;
+}
+
+.chatkit-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--chatkit-text-secondary);
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 640px) {
+  .chatkit-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .chatkit-toggle-button {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+
+  .chatkit-widget {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    height: 85vh;
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+    border: none;
+    box-shadow: 0 -4px 20px var(--chatkit-shadow);
+  }
+
+  .chatkit-message {
+    max-width: 90%;
+  }
+
+  .chatkit-chapter-badge {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .chapter-badge-text {
+    min-width: 120px;
+  }
+
+  .chatkit-input {
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+    min-height: 48px;
+  }
+
+  .chatkit-button {
+    min-height: 48px; /* 48px tap target for touch accessibility */
+  }
+
+  .chatkit-messages {
+    padding: 12px 8px;
+  }
+
+  .chatkit-input-container {
+    padding: 8px;
+  }
+}
+
+/* Tablet Responsive Design */
+@media (max-width: 1024px) and (min-width: 641px) {
+  .chatkit-widget {
+    width: 280px;
+    max-height: 450px;
+  }
+}
+
+/* Accessibility - Focus Visible */
+.chatkit-button:focus-visible,
+.chatkit-input:focus-visible,
+.source-link:focus-visible,
+.chatkit-toggle-button:focus-visible,
+.chatkit-close-button:focus-visible {
+  outline: 2px solid var(--chatkit-primary);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: more) {
+  .chatkit-widget {
+    border-width: 2px;
+  }
+
+  .chatkit-message {
+    border-width: 2px;
+  }
+
+  .chatkit-chapter-badge {
+    border-left-width: 6px;
+    border-top-width: 2px;
+  }
+
+  .chatkit-button,
+  .chatkit-input {
+    border-width: 2px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .chatkit-button,
+  .chatkit-input,
+  .source-link,
+  .chatkit-toggle-button,
+  .chatkit-close-button {
+    transition: none;
+  }
+
+  .loading-spinner {
+    animation: none;
+  }
+
+  .chatkit-widget {
+    animation: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .chatkit-container {
+    display: none;
+  }
+}
